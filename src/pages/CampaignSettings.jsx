@@ -37,6 +37,10 @@ export default function CampaignSettings() {
       setError(t('campaignSettings.googleReviewLinkRequiredError'));
       return;
     }
+    if (settings.bookingReviewMode !== 'off' && !settings.bookingReviewUrl.trim()) {
+      setError(t('campaignSettings.bookingReviewLinkRequiredError'));
+      return;
+    }
     setSaving(true);
     setError('');
     setSavedMsg('');

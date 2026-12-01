@@ -60,7 +60,8 @@ function averageTouchY(touches) {
 // visible countdown). Tapped: the timer stops (nothing should change under
 // someone who's busy writing a review) and the guest continues as soon as
 // they come back to this tab.
-function ReviewGate({ url, onContinue, t }) {
+function ReviewGate({ url, onContinue, t, kind = 'google' }) {
+  const booking = kind === 'booking'; // same screen, Booking wording
   const [opened, setOpened] = useState(false);
   const continueRef = useRef(onContinue);
   continueRef.current = onContinue;
@@ -94,7 +95,7 @@ function ReviewGate({ url, onContinue, t }) {
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, maxWidth: 440, animation: 'reviewFadeIn 0.4s ease' }}>
         <div style={{ fontSize: 44, letterSpacing: 4 }}>⭐⭐⭐⭐⭐</div>
         <div style={{ color: 'white', fontSize: 'clamp(26px, 7vw, 36px)', fontWeight: 900, letterSpacing: '-0.02em', lineHeight: 1.15 }}>
-          {t('reviewGate.title')}
+          {booking ? t('reviewGate.titleBooking') : t('reviewGate.title')}
         </div>
         <div style={{ color: 'rgba(255,255,255,0.9)', fontSize: 15, lineHeight: 1.5 }}>
           {t('reviewGate.body')}
@@ -109,7 +110,7 @@ function ReviewGate({ url, onContinue, t }) {
             display: 'inline-block', background: 'white', color: '#002881', textDecoration: 'none', borderRadius: 12,
             padding: '15px 30px', fontSize: 17, fontWeight: 800, fontFamily: 'inherit', boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
           }}
-        >{opened ? t('reviewGate.leaveReviewAgain') : t('reviewGate.leaveReview')}</a>
+        >{opened ? (booking ? t('reviewGate.leaveBookingAgain') : t('reviewGate.leaveReviewAgain')) : t('reviewGate.leaveReview')}</a>
 
         {opened ? (
           <div style={{ color: 'white', fontSize: 15, fontWeight: 600, lineHeight: 1.5 }}>
@@ -144,6 +145,7 @@ export default function GuestFlowScreen({
   const { t } = useTranslation('translation', { lng: campaignInfo?.language || 'en' });
   const [hoveringCorner, setHoveringCorner] = useState(false);
   const [reviewClicked, setReviewClicked] = useState(false);
+  const [bookingClicked, setBookingClicked] = useState(false);
 
   // Built inside the component (not a module-level const) so the display
   // text follows the campaign's language, keyed the same way as before by
@@ -264,6 +266,11 @@ export default function GuestFlowScreen({
   // Pre-game Google review invite — sits on top of whatever the queue
   // state is (the guest is already in line server-side), and only after the
   // expired check above so a cancelled/skipped guest isn't held here.
+  // Before the game: the campaign's one review invite (Google OR Booking, never both).
+  const bookingBefore = !!campaignInfo?.bookingReviewRequired && campaignInfo?.bookingReviewPosition === 'before' && !!campaignInfo?.bookingReviewUrl;
+  if (view === 'queue' && reviewPending && bookingBefore && onDismissReview) {
+    return <ReviewGate url={campaignInfo.bookingReviewUrl} kind="booking" onContinue={onDismissReview} t={t} />;
+  }
   if (view === 'queue' && reviewPending && campaignInfo?.googleReviewUrl && onDismissReview) {
     return <ReviewGate url={campaignInfo.googleReviewUrl} onContinue={onDismissReview} t={t} />;
   }
@@ -275,6 +282,8 @@ export default function GuestFlowScreen({
       // (ReviewGate) — only 'after' ones (the default) show it here.
       const showReviewInvite = !!campaignInfo?.googleReviewRequired && !!campaignInfo?.googleReviewUrl
         && campaignInfo?.googleReviewPosition !== 'before';
+      const showBookingInvite = !!campaignInfo?.bookingReviewRequired && !!campaignInfo?.bookingReviewUrl
+        && campaignInfo?.bookingReviewPosition !== 'before';
       const activeSocialLinks = SOCIAL_PLATFORMS.filter((p) => campaignInfo?.socialLinks?.[p.key]);
       const showSocialInvite = !!campaignInfo?.socialMediaRequired && activeSocialLinks.length > 0;
       const copy = resultCopy(campaignInfo?.resultScreen, { firstName: status.firstName, giftName: result.giftName, t });
@@ -333,6 +342,26 @@ export default function GuestFlowScreen({
                   padding: '11px 22px', fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
                 }}
               >{reviewClicked ? t('result.reviewThanks') : t('result.reviewLeave')}</button>
+            </div>
+          )}
+
+          {/* Booking.com review — same optional, non-blocking invite as the Google one (a campaign has one or the other, never both). */}
+          {showBookingInvite && (
+            <div style={{
+              marginTop: 12, padding: '16px 20px', borderRadius: 14,
+              background: th.panel, maxWidth: 420,
+            }}>
+              <div style={{ color: th.text, fontSize: 15, fontWeight: 600, marginBottom: 12 }}>
+                {t('result.bookingInvite')}
+              </div>
+              <button
+                onClick={() => { window.open(campaignInfo.bookingReviewUrl, '_blank', 'noopener'); setBookingClicked(true); }}
+                style={{
+                  background: bookingClicked ? th.mutedBtn : th.btnBg,
+                  color: bookingClicked ? th.mutedText : th.btnText, border: 'none', borderRadius: 10,
+                  padding: '11px 22px', fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
+                }}
+              >{bookingClicked ? t('result.reviewThanks') : t('result.reviewLeave')}</button>
             </div>
           )}
 

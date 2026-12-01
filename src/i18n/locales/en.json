@@ -19,7 +19,9 @@
     "leaveReview": "Leave a review",
     "leaveReviewAgain": "Leave us a Google review",
     "openedNote": "The review page opened in a new tab. Once you're done, come back to this tab — your game is waiting for you.",
-    "skip": "No thanks, continue"
+    "skip": "No thanks, continue",
+    "titleBooking": "Leave us a Booking review!",
+    "leaveBookingAgain": "Leave us a Booking review"
   },
   "queue": {
     "suspendedTitle": "One moment…",
@@ -45,7 +47,8 @@
     "reviewInvite": "❤️ Did you enjoy your experience? Leave us a review on Google!",
     "reviewLeave": "Leave a review",
     "reviewThanks": "Thanks! ✓",
-    "socialInvite": "👋 Follow us on social media!"
+    "socialInvite": "👋 Follow us on social media!",
+    "bookingInvite": "❤️ Did you enjoy your experience? Leave us a review on Booking!"
   },
   "form": {
     "title": "Win your reward!",

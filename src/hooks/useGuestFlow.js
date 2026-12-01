@@ -206,11 +206,12 @@ export function useGuestFlow({ token, persistSession = false, autoReturnMs = nul
       if (persistSession) localStorage.setItem(storageKey, res.sessionToken);
       sessionTokenRef.current = res.sessionToken;
       setStatus(null);
+      // one review invite per campaign: Google OR Booking (never both), same 'before' behaviour for either
       setReviewPending(
-        source !== 'kiosk' &&
-        !!campaignInfo?.googleReviewRequired &&
-        campaignInfo?.googleReviewPosition === 'before' &&
-        !!campaignInfo?.googleReviewUrl
+        source !== 'kiosk' && (
+          (!!campaignInfo?.googleReviewRequired && campaignInfo?.googleReviewPosition === 'before' && !!campaignInfo?.googleReviewUrl)
+          || (!!campaignInfo?.bookingReviewRequired && campaignInfo?.bookingReviewPosition === 'before' && !!campaignInfo?.bookingReviewUrl)
+        )
       );
       setView('queue');
     } catch (err) {

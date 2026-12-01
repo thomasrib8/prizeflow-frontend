@@ -19,7 +19,9 @@
     "leaveReview": "Laisser un avis",
     "leaveReviewAgain": "Laissez-nous un avis Google",
     "openedNote": "La page d'avis s'est ouverte dans un nouvel onglet. Une fois terminé, revenez sur cet onglet — votre partie vous attend.",
-    "skip": "Non merci, continuer"
+    "skip": "Non merci, continuer",
+    "titleBooking": "Laissez-nous un avis Booking !",
+    "leaveBookingAgain": "Laissez-nous un avis Booking"
   },
   "queue": {
     "suspendedTitle": "Un instant…",
@@ -45,7 +47,8 @@
     "reviewInvite": "❤️ Vous avez aimé votre expérience ? Laissez-nous un avis sur Google !",
     "reviewLeave": "Laisser un avis",
     "reviewThanks": "Merci ! ✓",
-    "socialInvite": "👋 Suivez-nous sur les réseaux sociaux !"
+    "socialInvite": "👋 Suivez-nous sur les réseaux sociaux !",
+    "bookingInvite": "❤️ Vous avez aimé votre expérience ? Laissez-nous un avis sur Booking !"
   },
   "form": {
     "title": "Gagnez votre cadeau !",

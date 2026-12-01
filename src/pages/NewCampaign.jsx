@@ -267,6 +267,9 @@ export default function NewCampaign() {
     if (settings.googleReviewMode !== 'off' && !settings.googleReviewUrl.trim()) {
       setError(t('campaignSettings.googleReviewLinkRequiredError')); setStep(4); return;
     }
+    if (settings.bookingReviewMode !== 'off' && !settings.bookingReviewUrl.trim()) {
+      setError(t('campaignSettings.bookingReviewLinkRequiredError')); setStep(4); return;
+    }
     setError('');
     setSaving(true);
     const active = gifts.filter((g) => g.caseIndex !== null);

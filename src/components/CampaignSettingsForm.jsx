@@ -21,6 +21,8 @@ const SOCIAL_PLATFORMS = [
 export const DEFAULT_CAMPAIGN_SETTINGS = {
   googleReviewMode: 'off', // 'off' | 'before' | 'after'
   googleReviewUrl: '', // '' = follow the account's link (Settings)
+  bookingReviewMode: 'off', // 'off' | 'before' | 'after' — Google OR Booking, never both
+  bookingReviewUrl: '', // the establishment's Booking review page (this campaign only)
   socialMediaRequired: false,
   linkedinSearchEnabled: false,
   resultScreen: DEFAULT_RESULT_SCREEN,
@@ -32,6 +34,8 @@ export function settingsFromCampaign(c) {
   return {
     googleReviewMode: c.google_review_required ? (c.google_review_position === 'before' ? 'before' : 'after') : 'off',
     googleReviewUrl: c.google_review_url || '',
+    bookingReviewMode: c.booking_review_required ? (c.booking_review_position === 'before' ? 'before' : 'after') : 'off',
+    bookingReviewUrl: c.booking_review_url || '',
     socialMediaRequired: !!c.social_media_required,
     linkedinSearchEnabled: !!c.linkedin_search_enabled,
     resultScreen: resultScreenFromCampaign(c),
@@ -90,7 +94,7 @@ export default function CampaignSettingsForm({ value, onChange, compact = false,
           <select
             aria-label={t('campaignSettings.googleReviewModeLabel')}
             value={value.googleReviewMode}
-            onChange={(e) => onChange({ googleReviewMode: e.target.value })}
+            onChange={(e) => onChange(e.target.value !== 'off' && value.bookingReviewMode !== 'off' ? { googleReviewMode: e.target.value, bookingReviewMode: 'off' } : { googleReviewMode: e.target.value })}
             style={selectStyle}
           >
             <option value="off">{t('settings.googleReview.reviewOptionOff')}</option>
@@ -131,6 +135,52 @@ export default function CampaignSettingsForm({ value, onChange, compact = false,
         {reviewOn && !compact && (
           <p style={{ fontSize: 12, color: 'var(--text-muted)', margin: 0, lineHeight: 1.5 }}>
             {t('settings.googleReview.neverConditionNote')}
+          </p>
+        )}
+      </Card>
+
+      <Card title={t('campaignSettings.bookingReviewTitle')} className="mt-card">
+        {!compact && (
+          <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: '0 0 14px', lineHeight: 1.6 }}>
+            {t('campaignSettings.bookingReviewDesc')}
+          </p>
+        )}
+        <div className="field">
+          {!compact && <label>{t('campaignSettings.googleReviewModeLabel')}</label>}
+          <select
+            aria-label={t('campaignSettings.bookingReviewTitle')}
+            value={value.bookingReviewMode}
+            onChange={(e) => onChange(e.target.value !== 'off' && value.googleReviewMode !== 'off' ? { bookingReviewMode: e.target.value, googleReviewMode: 'off' } : { bookingReviewMode: e.target.value })}
+            style={selectStyle}
+          >
+            <option value="off">{t('settings.googleReview.reviewOptionOff')}</option>
+            <option value="before">{t('settings.googleReview.beforeGameLabel')}</option>
+            <option value="after">{t('settings.googleReview.afterGameLabel')}</option>
+          </select>
+          {value.bookingReviewMode !== 'off' && !compact && (
+            <div style={hintStyle}>
+              {value.bookingReviewMode === 'before' ? t('campaignSettings.bookingBeforeDesc') : t('campaignSettings.bookingAfterDesc')}
+            </div>
+          )}
+          <div style={hintStyle}>{t('campaignSettings.reviewOneAtATime')}</div>
+        </div>
+
+        {value.bookingReviewMode !== 'off' && (
+          <div className="field">
+            <label>{t('campaignSettings.bookingLinkLabel')}</label>
+            <input
+              type="url"
+              placeholder="https://www.booking.com/reviews/..."
+              value={value.bookingReviewUrl}
+              onChange={(e) => onChange({ bookingReviewUrl: e.target.value })}
+            />
+            {!compact && <div style={hintStyle}>{t('campaignSettings.bookingLinkHint')}</div>}
+          </div>
+        )}
+
+        {value.bookingReviewMode !== 'off' && !compact && (
+          <p style={{ fontSize: 12, color: 'var(--text-muted)', margin: 0, lineHeight: 1.5 }}>
+            {t('campaignSettings.bookingNeverConditionNote')}
           </p>
         )}
       </Card>

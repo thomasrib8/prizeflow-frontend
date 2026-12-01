@@ -19,7 +19,9 @@
     "leaveReview": "Bewertung abgeben",
     "leaveReviewAgain": "Google-Bewertung hinterlassen",
     "openedNote": "Die Bewertungsseite wurde in einem neuen Tab geöffnet. Komm danach zu diesem Tab zurück — dein Spiel wartet auf dich.",
-    "skip": "Nein danke, weiter"
+    "skip": "Nein danke, weiter",
+    "titleBooking": "Hinterlasse uns eine Booking-Bewertung!",
+    "leaveBookingAgain": "Booking-Bewertung hinterlassen"
   },
   "queue": {
     "suspendedTitle": "Einen Moment…",
@@ -45,7 +47,8 @@
     "reviewInvite": "❤️ Hat dir dein Erlebnis gefallen? Hinterlasse uns eine Google-Bewertung!",
     "reviewLeave": "Bewertung abgeben",
     "reviewThanks": "Danke! ✓",
-    "socialInvite": "👋 Folge uns in den sozialen Medien!"
+    "socialInvite": "👋 Folge uns in den sozialen Medien!",
+    "bookingInvite": "❤️ Hat dir dein Erlebnis gefallen? Hinterlasse uns eine Bewertung auf Booking!"
   },
   "form": {
     "title": "Gewinne dein Geschenk!",

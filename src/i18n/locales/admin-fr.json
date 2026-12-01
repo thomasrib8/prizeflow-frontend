@@ -1373,7 +1373,16 @@
       "preview": "Aperçu",
       "sampleGift": "Votre cadeau"
     },
-    "socialLinksHint": "Laissez un champ vide pour reprendre le lien du compte (affiché en grisé)."
+    "socialLinksHint": "Laissez un champ vide pour reprendre le lien du compte (affiché en grisé).",
+    "bookingReviewTitle": "Avis Booking",
+    "bookingReviewDesc": "Invitez les visiteurs à laisser un avis Booking sur votre établissement. Choisissez le moment où l'invitation apparaît, ou laissez-la désactivée pour cette campagne.",
+    "bookingBeforeDesc": "— juste après qu'un invité soumette le formulaire, un écran « Laissez-nous un avis Booking » ouvre la page d'avis dans un nouvel onglet. S'il ne clique pas, l'écran disparaît de lui-même après 15 secondes et il continue vers le jeu (la roue ou la file d'attente).",
+    "bookingAfterDesc": "— un bouton « Laisser un avis » sur Booking s'affiche une fois le cadeau gagné.",
+    "reviewOneAtATime": "Une seule invitation à l'avis par campagne : activer Booking désactive l'avis Google, et inversement.",
+    "bookingLinkLabel": "Lien de la page d'avis Booking",
+    "bookingLinkHint": "Collez le lien de la page où l'on peut laisser un avis sur votre établissement Booking.com. Il vaut pour cette campagne uniquement.",
+    "bookingNeverConditionNote": "Ce n'est jamais une condition pour jouer ou réclamer la récompense : un avis ne doit jamais être obtenu en échange d'un avantage.",
+    "bookingReviewLinkRequiredError": "Ajoutez le lien de la page d'avis Booking pour activer l'invitation."
   },
   "pwaApp": {
     "navHome": "Accueil",
