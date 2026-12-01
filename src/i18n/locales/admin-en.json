@@ -3016,5 +3016,35 @@
     "autoAtStart": "The rules will be published automatically when the campaign starts.",
     "menuItem": "Game rules",
     "newVersionHint": "The published rules do not change by themselves: to take a change into account, publish a new version."
+  },
+  "switchDynamic": {
+    "menu": "Switch to dynamic management (same QR code)",
+    "title": "Switch to dynamic management",
+    "intro": "A new campaign in dynamic management takes over from this one right now, with the probabilities you enter below.",
+    "pointQr": "The QR code and the link stay the same: nothing to reprint.",
+    "pointOld": "This campaign ends; its results and players stay available here.",
+    "pointPlayers": "People who already played cannot play again with this QR code.",
+    "pointQueue": "People in the queue keep their place and play on the new campaign.",
+    "nameLabel": "Name of the new campaign",
+    "defaultName": "{{name}} (dynamic)",
+    "colStock": "Stock",
+    "colUnlimited": "Unlimited",
+    "colProbability": "Probability",
+    "exhausted": "Out of stock: its chance goes to the other cases",
+    "byVariants": "{{n}} (from the variants)",
+    "stockNote": "Stock = what is left now. Gifts handed out while you fill in this table are deducted automatically.",
+    "confirm": "Switch to dynamic",
+    "replacedBy": "This campaign was replaced by a campaign in dynamic management (same QR code):",
+    "continues": "Dynamic continuation of the campaign",
+    "err": {
+      "SPIN_IN_PROGRESS": "The wheel is turning for a player: try again once it has stopped.",
+      "OTHER_ACTIVE": "Another campaign is active: pause or end it first.",
+      "PROBABILITY_SUM": "The probabilities must add up to exactly 100 %.",
+      "PROBABILITY_RANGE": "Each probability must be between 0 and 100, with at most two decimals.",
+      "NOT_RUNNING": "Only a running (active or paused) campaign can switch to dynamic management.",
+      "ALREADY_DYNAMIC": "This campaign already uses dynamic management.",
+      "STOCK_INVALID": "A stock must be a whole number, 0 or more.",
+      "ACTIVATION_BLOCKED": "The new campaign cannot start (check the gifts and unique codes). Nothing was changed."
+    }
   }
 }
