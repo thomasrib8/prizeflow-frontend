@@ -19,6 +19,7 @@ export default function Guest() {
       onRestart={flow.restart}
       onOpenReview={flow.openReviewLink}
       reviewPending={flow.reviewPending}
+      reviewMissed={flow.reviewMissed}
       onDismissReview={flow.dismissReview}
     />
   );

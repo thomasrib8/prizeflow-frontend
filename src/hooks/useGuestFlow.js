@@ -9,6 +9,8 @@ const POLL_INTERVAL_MS = 1500;
 // first places (or already playing) keeps the quick refresh.
 const FAR_BACK_POLL_MS = 4000;
 const FAR_BACK_FROM_POSITION = 3; // 0 = next in line
+// Retry codes that mean the guest really pushed the wheel (see ws/hub.js): their turn screen must show the "spin again" message.
+const WHEEL_TOUCHED_RETRIES = ['SPIN_TOO_WEAK', 'SPIN_ABNORMAL_STOP'];
 // Phone is no longer a fixed field — it's available as an optional custom
 // guest-form field (see routes/campaigns.js's campaign_fields, scope='guest')
 // like everything else beyond the three fixed firstName/lastName/email.
@@ -69,6 +71,10 @@ export function useGuestFlow({ token, persistSession = false, autoReturnMs = nul
   // client-side interstitial — the guest is already in the queue server-side
   // meanwhile. Never set for a resumed session or the staff kiosk.
   const [reviewPending, setReviewPending] = useState(false);
+  // The wheel is already armed for this guest while the 'before' review screen is shown (they joined the queue when the form was sent).
+  // A guest who goes and spins without leaving the review must SEE their game: the screen gives way as soon as the wheel moves for
+  // them, and the review invite is offered again on the result screen instead (reviewMissed).
+  const [reviewMissed, setReviewMissed] = useState(false);
   const sessionTokenRef = useRef(persistSession ? localStorage.getItem(storageKey) : null);
 
   // Staff kiosk only (watchConnection): is the cloud still reachable from this
@@ -163,6 +169,18 @@ export function useGuestFlow({ token, persistSession = false, autoReturnMs = nul
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view, token, status?.status]);
 
+  // The guest launched the wheel (or already got their result, or the launch was too weak and must be redone) while the review
+  // screen was still up: leave it at once so they see the wheel, the "spin again" message or their gift.
+  useEffect(() => {
+    if (!reviewPending || !status) return;
+    const wheelMoved = status.status === 'done'
+      || (status.status === 'active' && (status.launched || WHEEL_TOUCHED_RETRIES.includes(status.retryMessage)));
+    if (wheelMoved) {
+      setReviewPending(false);
+      setReviewMissed(true);
+    }
+  }, [reviewPending, status]);
+
   // Kiosk mode only: auto-return to the form a fixed delay after the reveal,
   // ready for the next walk-up guest.
   useEffect(() => {
@@ -237,6 +255,7 @@ export function useGuestFlow({ token, persistSession = false, autoReturnMs = nul
     sessionTokenRef.current = null;
     setStatus(null);
     setReviewPending(false);
+    setReviewMissed(false);
     setForm(EMPTY_FORM);
     setError('');
     checkCampaign();
@@ -246,5 +265,5 @@ export function useGuestFlow({ token, persistSession = false, autoReturnMs = nul
     setReviewPending(false);
   }
 
-  return { view, campaignInfo, form, setForm, error, busy, status, handleSubmit, restart, openReviewLink, reviewPending, dismissReview, connectionLost };
+  return { view, campaignInfo, form, setForm, error, busy, status, handleSubmit, restart, openReviewLink, reviewPending, reviewMissed, dismissReview, connectionLost };
 }

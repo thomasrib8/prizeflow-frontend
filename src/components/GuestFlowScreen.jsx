@@ -136,7 +136,7 @@ function ReviewGate({ url, onContinue, t, kind = 'google' }) {
 /// down on touch devices.
 export default function GuestFlowScreen({
   view, campaignInfo, form, setForm, error, busy, status, onSubmit, onRestart, onClose,
-  onOpenReview, reviewPending = false, onDismissReview,
+  onOpenReview, reviewPending = false, reviewMissed = false, onDismissReview,
 }) {
   // Pinned to the CAMPAIGN's own language, not the global i18next language
   // (see useGuestFlow.js for why — the admin panel's own UI language, set
@@ -279,11 +279,12 @@ export default function GuestFlowScreen({
     if (status.status === 'done') {
       const result = status.result || {};
       // 'before' campaigns already showed the invite ahead of the game
-      // (ReviewGate) — only 'after' ones (the default) show it here.
+      // (ReviewGate) — only 'after' ones (the default) show it here, plus a
+      // 'before' one the guest skipped by spinning the wheel straight away (reviewMissed).
       const showReviewInvite = !!campaignInfo?.googleReviewRequired && !!campaignInfo?.googleReviewUrl
-        && campaignInfo?.googleReviewPosition !== 'before';
+        && (campaignInfo?.googleReviewPosition !== 'before' || reviewMissed);
       const showBookingInvite = !!campaignInfo?.bookingReviewRequired && !!campaignInfo?.bookingReviewUrl
-        && campaignInfo?.bookingReviewPosition !== 'before';
+        && (campaignInfo?.bookingReviewPosition !== 'before' || reviewMissed);
       const activeSocialLinks = SOCIAL_PLATFORMS.filter((p) => campaignInfo?.socialLinks?.[p.key]);
       const showSocialInvite = !!campaignInfo?.socialMediaRequired && activeSocialLinks.length > 0;
       const copy = resultCopy(campaignInfo?.resultScreen, { firstName: status.firstName, giftName: result.giftName, t });
