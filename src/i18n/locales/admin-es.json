@@ -3015,5 +3015,35 @@
     "autoAtStart": "El reglamento se publicará automáticamente al iniciar la campaña.",
     "menuItem": "Reglamento del juego",
     "newVersionHint": "El reglamento publicado no cambia solo: para tener en cuenta un cambio, publique una nueva versión."
+  },
+  "switchDynamic": {
+    "menu": "Pasar a gestión dinámica (mismo código QR)",
+    "title": "Pasar a gestión dinámica",
+    "intro": "Una nueva campaña en gestión dinámica toma el relevo de esta desde ahora, con las probabilidades que introduzca abajo.",
+    "pointQr": "El código QR y el enlace no cambian: no hay nada que reimprimir.",
+    "pointOld": "Esta campaña termina; sus resultados y jugadores siguen disponibles aquí.",
+    "pointPlayers": "Quien ya ha jugado no puede volver a jugar con este código QR.",
+    "pointQueue": "Las personas en la cola conservan su lugar y juegan en la nueva campaña.",
+    "nameLabel": "Nombre de la nueva campaña",
+    "defaultName": "{{name}} (dinámica)",
+    "colStock": "Stock",
+    "colUnlimited": "Ilimitado",
+    "colProbability": "Probabilidad",
+    "exhausted": "Agotado: su probabilidad pasa a las demás casillas",
+    "byVariants": "{{n}} (según las variantes)",
+    "stockNote": "Stock = lo que queda ahora. Los regalos entregados mientras rellena esta tabla se descuentan automáticamente.",
+    "confirm": "Pasar a dinámica",
+    "replacedBy": "Esta campaña ha sido sustituida por una campaña en gestión dinámica (mismo código QR):",
+    "continues": "Continuación dinámica de la campaña",
+    "err": {
+      "SPIN_IN_PROGRESS": "La ruleta está girando para un jugador: vuelva a intentarlo cuando se haya detenido.",
+      "OTHER_ACTIVE": "Hay otra campaña activa: póngala en pausa o termínela primero.",
+      "PROBABILITY_SUM": "Las probabilidades deben sumar exactamente 100 %.",
+      "PROBABILITY_RANGE": "Cada probabilidad debe estar entre 0 y 100, con dos decimales como máximo.",
+      "NOT_RUNNING": "Solo una campaña en curso (activa o en pausa) puede pasar a gestión dinámica.",
+      "ALREADY_DYNAMIC": "Esta campaña ya usa la gestión dinámica.",
+      "STOCK_INVALID": "Un stock debe ser un número entero, 0 o más.",
+      "ACTIVATION_BLOCKED": "La nueva campaña no puede empezar (revise los regalos y los códigos únicos). No se ha modificado nada."
+    }
   }
 }

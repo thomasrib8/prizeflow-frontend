@@ -2,6 +2,7 @@ import CampaignLinkModal from '../components/CampaignLinkModal';
 import UniqueCodesSummary from '../components/UniqueCodesSummary';
 import DynamicPanel from '../components/DynamicPanel';
 import TransferCampaignModal from '../components/TransferCampaignModal';
+import SwitchToDynamicModal from '../components/SwitchToDynamicModal';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -62,6 +63,7 @@ export default function CampaignDetail() {
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const [deleting, setDeleting] = useState(false);
   const [transferOpen, setTransferOpen] = useState(false);
+  const [switchOpen, setSwitchOpen] = useState(false); // static -> dynamic, same QR code
 
   const load = () => api.getCampaign(id).then(setCampaign).catch(e => setError(e.message));
   useEffect(() => { load(); }, [id]);
@@ -183,6 +185,8 @@ export default function CampaignDetail() {
               // admin only: a campaign configured here, never started, goes to a client account
               isAdmin && campaign.status === 'draft' && !campaign.is_test && { key: 'transfer', label: t('transfer.menu'), onClick: () => setTransferOpen(true) },
               campaign.status !== 'archived' && { key: 'dup', label: t('campaignDetail.duplicateBtn'), onClick: () => navigate(`/campaigns/new?from=${campaign.id}`) },
+              // a running static campaign goes on in dynamic management with the same QR code (a new campaign takes over the link)
+              ['active', 'paused'].includes(campaign.status) && campaign.distribution_mode !== 'dynamic' && { key: 'switch', label: t('switchDynamic.menu'), onClick: () => setSwitchOpen(true) },
               { separator: true },
               { key: 'csv', label: exportBusy ? t('campaignDetail.exportingBtn') : t('campaignDetail.exportGiftDistBtn'), disabled: exportBusy, onClick: handleExportGiftDistribution },
               { key: 'pdf', label: reportBusy ? t('launchCampaign.generatingBtn') : t('campaignDetail.downloadPdfReportBtn'), disabled: reportBusy, onClick: handleDownloadReport },
@@ -194,12 +198,23 @@ export default function CampaignDetail() {
         </div>
       </div>
       {error && <div className="error-banner">{error}</div>}
+      {campaign.continuedBy && (
+        <div className="ap-warn" style={{ marginBottom: 14 }}>
+          {t('switchDynamic.replacedBy')} <a href={`/campaigns/${campaign.continuedBy.id}`} onClick={(e) => { e.preventDefault(); navigate(`/campaigns/${campaign.continuedBy.id}`); }}>{campaign.continuedBy.name} ({campaign.continuedBy.id})</a>
+        </div>
+      )}
+      {campaign.continues && (
+        <p className="page-subtitle" style={{ margin: '-6px 0 14px' }}>
+          {t('switchDynamic.continues')} <a href={`/campaigns/${campaign.continues.id}`} onClick={(e) => { e.preventDefault(); navigate(`/campaigns/${campaign.continues.id}`); }}>{campaign.continues.name} ({campaign.continues.id})</a>
+        </p>
+      )}
       {campaign.status === 'draft' && issues.length > 0 && (
         <div className="ap-warn" style={{ marginBottom: 14 }}>
           <b>{t('activation.todoTitle')}</b>
           <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>{issues.map((i, k) => <li key={k}>{issueText(i)}</li>)}</ul>
         </div>
       )}
+      {switchOpen && <SwitchToDynamicModal campaign={campaign} onClose={() => setSwitchOpen(false)} onDone={(out) => { setSwitchOpen(false); navigate(`/campaigns/${out.id}`); }} />}
       {transferOpen && <TransferCampaignModal campaign={campaign} onClose={() => setTransferOpen(false)} onDone={() => navigate('/campaigns?filter=transferred')} />}
       {linkOpen && <CampaignLinkModal campaignId={campaign.id} onClose={() => setLinkOpen(false)} />}
       {campaign.status === 'archived' && (

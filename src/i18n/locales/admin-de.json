@@ -3015,5 +3015,35 @@
     "autoAtStart": "Die Spielregeln werden beim Start der Kampagne automatisch veröffentlicht.",
     "menuItem": "Spielregeln",
     "newVersionHint": "Die veröffentlichten Spielregeln ändern sich nicht von selbst: um eine Änderung zu berücksichtigen, veröffentlichen Sie eine neue Version."
+  },
+  "switchDynamic": {
+    "menu": "Zur dynamischen Verwaltung wechseln (gleicher QR-Code)",
+    "title": "Zur dynamischen Verwaltung wechseln",
+    "intro": "Eine neue Kampagne mit dynamischer Verwaltung übernimmt ab sofort, mit den unten eingegebenen Wahrscheinlichkeiten.",
+    "pointQr": "QR-Code und Link bleiben gleich: nichts neu zu drucken.",
+    "pointOld": "Diese Kampagne endet; ihre Ergebnisse und Spieler bleiben hier einsehbar.",
+    "pointPlayers": "Wer bereits gespielt hat, kann mit diesem QR-Code nicht erneut spielen.",
+    "pointQueue": "Personen in der Warteschlange behalten ihren Platz und spielen in der neuen Kampagne.",
+    "nameLabel": "Name der neuen Kampagne",
+    "defaultName": "{{name}} (dynamisch)",
+    "colStock": "Bestand",
+    "colUnlimited": "Unbegrenzt",
+    "colProbability": "Wahrscheinlichkeit",
+    "exhausted": "Ausverkauft: seine Chance geht an die anderen Felder",
+    "byVariants": "{{n}} (laut Varianten)",
+    "stockNote": "Bestand = was jetzt noch übrig ist. Geschenke, die ausgegeben werden, während Sie diese Tabelle ausfüllen, werden automatisch abgezogen.",
+    "confirm": "Zu dynamisch wechseln",
+    "replacedBy": "Diese Kampagne wurde durch eine Kampagne mit dynamischer Verwaltung ersetzt (gleicher QR-Code):",
+    "continues": "Dynamische Fortsetzung der Kampagne",
+    "err": {
+      "SPIN_IN_PROGRESS": "Das Rad dreht sich für einen Spieler: versuchen Sie es erneut, sobald es steht.",
+      "OTHER_ACTIVE": "Eine andere Kampagne ist aktiv: pausieren oder beenden Sie sie zuerst.",
+      "PROBABILITY_SUM": "Die Wahrscheinlichkeiten müssen genau 100 % ergeben.",
+      "PROBABILITY_RANGE": "Jede Wahrscheinlichkeit muss zwischen 0 und 100 liegen, mit höchstens zwei Nachkommastellen.",
+      "NOT_RUNNING": "Nur eine laufende (aktive oder pausierte) Kampagne kann zur dynamischen Verwaltung wechseln.",
+      "ALREADY_DYNAMIC": "Diese Kampagne nutzt bereits die dynamische Verwaltung.",
+      "STOCK_INVALID": "Ein Bestand muss eine ganze Zahl sein, 0 oder mehr.",
+      "ACTIVATION_BLOCKED": "Die neue Kampagne kann nicht starten (Geschenke und Einzelcodes prüfen). Es wurde nichts geändert."
+    }
   }
 }
