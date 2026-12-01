@@ -1378,11 +1378,12 @@
     "bookingReviewDesc": "Invite visitors to leave a Booking review of your property. Choose when the invite appears, or leave it off for this campaign.",
     "bookingBeforeDesc": "— right after a guest submits the form, a \"Leave us a Booking review\" screen opens the review page in a new tab. If they don't tap it, the screen goes away by itself after 15 seconds and they carry on to the game (the wheel or the queue).",
     "bookingAfterDesc": "— a \"Leave a review\" button for Booking appears once the gift is won.",
-    "reviewOneAtATime": "One review invite per campaign: turning Booking on turns the Google review off, and the other way round.",
     "bookingLinkLabel": "Booking review page link",
     "bookingLinkHint": "Paste the link of the page where guests can review your property on Booking.com. It applies to this campaign only.",
     "bookingNeverConditionNote": "It is never a condition to play or to claim the reward: a review must never be obtained in exchange for a benefit.",
-    "bookingReviewLinkRequiredError": "Add the Booking review page link to turn the invite on."
+    "bookingReviewLinkRequiredError": "Add the Booking review page link to turn the invite on.",
+    "reviewBothNote": "You can turn Google and Booking on together: the guest then sees both buttons on the same page and picks one. They are shown at the same moment (before or after the game).",
+    "reviewBothOn": "Google and Booking are both on: the guest picks which one to leave, on a single page. The moment chosen applies to both."
   },
   "pwaApp": {
     "navHome": "Home",

@@ -21,7 +21,7 @@ const SOCIAL_PLATFORMS = [
 export const DEFAULT_CAMPAIGN_SETTINGS = {
   googleReviewMode: 'off', // 'off' | 'before' | 'after'
   googleReviewUrl: '', // '' = follow the account's link (Settings)
-  bookingReviewMode: 'off', // 'off' | 'before' | 'after' — Google OR Booking, never both
+  bookingReviewMode: 'off', // 'off' | 'before' | 'after' — can be on together with Google: one page, the guest picks, same moment
   bookingReviewUrl: '', // the establishment's Booking review page (this campaign only)
   socialMediaRequired: false,
   linkedinSearchEnabled: false,
@@ -94,7 +94,7 @@ export default function CampaignSettingsForm({ value, onChange, compact = false,
           <select
             aria-label={t('campaignSettings.googleReviewModeLabel')}
             value={value.googleReviewMode}
-            onChange={(e) => onChange(e.target.value !== 'off' && value.bookingReviewMode !== 'off' ? { googleReviewMode: e.target.value, bookingReviewMode: 'off' } : { googleReviewMode: e.target.value })}
+            onChange={(e) => onChange(e.target.value !== 'off' && value.bookingReviewMode !== 'off' ? { googleReviewMode: e.target.value, bookingReviewMode: e.target.value } : { googleReviewMode: e.target.value })}
             style={selectStyle}
           >
             <option value="off">{t('settings.googleReview.reviewOptionOff')}</option>
@@ -132,6 +132,10 @@ export default function CampaignSettingsForm({ value, onChange, compact = false,
           </div>
         )}
 
+        {reviewOn && value.bookingReviewMode !== 'off' && (
+          <div style={{ ...hintStyle, margin: '0 0 10px' }}><b>{t('campaignSettings.reviewBothOn')}</b></div>
+        )}
+
         {reviewOn && !compact && (
           <p style={{ fontSize: 12, color: 'var(--text-muted)', margin: 0, lineHeight: 1.5 }}>
             {t('settings.googleReview.neverConditionNote')}
@@ -150,7 +154,7 @@ export default function CampaignSettingsForm({ value, onChange, compact = false,
           <select
             aria-label={t('campaignSettings.bookingReviewTitle')}
             value={value.bookingReviewMode}
-            onChange={(e) => onChange(e.target.value !== 'off' && value.googleReviewMode !== 'off' ? { bookingReviewMode: e.target.value, googleReviewMode: 'off' } : { bookingReviewMode: e.target.value })}
+            onChange={(e) => onChange(e.target.value !== 'off' && value.googleReviewMode !== 'off' ? { bookingReviewMode: e.target.value, googleReviewMode: e.target.value } : { bookingReviewMode: e.target.value })}
             style={selectStyle}
           >
             <option value="off">{t('settings.googleReview.reviewOptionOff')}</option>
@@ -162,7 +166,7 @@ export default function CampaignSettingsForm({ value, onChange, compact = false,
               {value.bookingReviewMode === 'before' ? t('campaignSettings.bookingBeforeDesc') : t('campaignSettings.bookingAfterDesc')}
             </div>
           )}
-          <div style={hintStyle}>{t('campaignSettings.reviewOneAtATime')}</div>
+          <div style={hintStyle}>{reviewOn && value.bookingReviewMode !== 'off' ? <b>{t('campaignSettings.reviewBothOn')}</b> : t('campaignSettings.reviewBothNote')}</div>
         </div>
 
         {value.bookingReviewMode !== 'off' && (

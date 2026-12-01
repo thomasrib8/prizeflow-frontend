@@ -1378,11 +1378,12 @@
     "bookingReviewDesc": "Invita a los visitantes a dejar una reseña de tu alojamiento en Booking. Elige cuándo aparece la invitación, o déjala desactivada para esta campaña.",
     "bookingBeforeDesc": "— justo después de que un invitado envíe el formulario, una pantalla «Déjanos una reseña en Booking» abre la página de reseñas en una nueva pestaña. Si no la pulsa, la pantalla desaparece sola a los 15 segundos y sigue hacia el juego (la ruleta o la cola).",
     "bookingAfterDesc": "— un botón «Dejar una reseña» de Booking aparece una vez ganado el regalo.",
-    "reviewOneAtATime": "Una sola invitación a reseña por campaña: activar Booking desactiva la reseña de Google, y al revés.",
     "bookingLinkLabel": "Enlace de la página de reseñas de Booking",
     "bookingLinkHint": "Pega el enlace de la página donde se puede reseñar tu alojamiento en Booking.com. Solo vale para esta campaña.",
     "bookingNeverConditionNote": "Nunca es una condición para jugar o recibir el premio: una reseña nunca debe obtenerse a cambio de una ventaja.",
-    "bookingReviewLinkRequiredError": "Añade el enlace de la página de reseñas de Booking para activar la invitación."
+    "bookingReviewLinkRequiredError": "Añade el enlace de la página de reseñas de Booking para activar la invitación.",
+    "reviewBothNote": "Puede activar Google y Booking a la vez: el jugador verá los dos botones en la misma página y elegirá uno. Se muestran en el mismo momento (antes o después del juego).",
+    "reviewBothOn": "Google y Booking están activados: el jugador elige cuál dejar, en una sola página. El momento elegido se aplica a los dos."
   },
   "pwaApp": {
     "navHome": "Inicio",

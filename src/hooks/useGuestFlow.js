@@ -224,7 +224,7 @@ export function useGuestFlow({ token, persistSession = false, autoReturnMs = nul
       if (persistSession) localStorage.setItem(storageKey, res.sessionToken);
       sessionTokenRef.current = res.sessionToken;
       setStatus(null);
-      // one review invite per campaign: Google OR Booking (never both), same 'before' behaviour for either
+      // review page before the game: Google, Booking, or both on the same page (the guest picks one)
       setReviewPending(
         source !== 'kiosk' && (
           (!!campaignInfo?.googleReviewRequired && campaignInfo?.googleReviewPosition === 'before' && !!campaignInfo?.googleReviewUrl)

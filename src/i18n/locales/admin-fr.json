@@ -1378,11 +1378,12 @@
     "bookingReviewDesc": "Invitez les visiteurs à laisser un avis Booking sur votre établissement. Choisissez le moment où l'invitation apparaît, ou laissez-la désactivée pour cette campagne.",
     "bookingBeforeDesc": "— juste après qu'un invité soumette le formulaire, un écran « Laissez-nous un avis Booking » ouvre la page d'avis dans un nouvel onglet. S'il ne clique pas, l'écran disparaît de lui-même après 15 secondes et il continue vers le jeu (la roue ou la file d'attente).",
     "bookingAfterDesc": "— un bouton « Laisser un avis » sur Booking s'affiche une fois le cadeau gagné.",
-    "reviewOneAtATime": "Une seule invitation à l'avis par campagne : activer Booking désactive l'avis Google, et inversement.",
     "bookingLinkLabel": "Lien de la page d'avis Booking",
     "bookingLinkHint": "Collez le lien de la page où l'on peut laisser un avis sur votre établissement Booking.com. Il vaut pour cette campagne uniquement.",
     "bookingNeverConditionNote": "Ce n'est jamais une condition pour jouer ou réclamer la récompense : un avis ne doit jamais être obtenu en échange d'un avantage.",
-    "bookingReviewLinkRequiredError": "Ajoutez le lien de la page d'avis Booking pour activer l'invitation."
+    "bookingReviewLinkRequiredError": "Ajoutez le lien de la page d'avis Booking pour activer l'invitation.",
+    "reviewBothNote": "Vous pouvez activer Google et Booking ensemble : le joueur voit alors les deux boutons sur la même page et choisit. Ils s'affichent au même moment (avant ou après le jeu).",
+    "reviewBothOn": "Google et Booking sont activés : le joueur choisira lequel laisser, sur une seule page. Le moment choisi s'applique aux deux."
   },
   "pwaApp": {
     "navHome": "Accueil",

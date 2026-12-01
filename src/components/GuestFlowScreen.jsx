@@ -60,8 +60,10 @@ function averageTouchY(touches) {
 // visible countdown). Tapped: the timer stops (nothing should change under
 // someone who's busy writing a review) and the guest continues as soon as
 // they come back to this tab.
-function ReviewGate({ url, onContinue, t, kind = 'google' }) {
-  const booking = kind === 'booking'; // same screen, Booking wording
+// links: [{ kind: 'google' | 'booking', url }] — one platform (the usual case) or both, the guest then picks the one they want.
+function ReviewGate({ links, onContinue, t }) {
+  const choice = links.length > 1;
+  const only = links[0];
   const [opened, setOpened] = useState(false);
   const continueRef = useRef(onContinue);
   continueRef.current = onContinue;
@@ -89,28 +91,40 @@ function ReviewGate({ url, onContinue, t, kind = 'google' }) {
     };
   }, [opened]);
 
+  const title = choice ? t('reviewGate.titleChoice') : only.kind === 'booking' ? t('reviewGate.titleBooking') : t('reviewGate.title');
+  const label = (l) => {
+    if (choice) return l.kind === 'booking' ? t('reviewGate.leaveBooking') : t('reviewGate.leaveGoogle');
+    if (!opened) return t('reviewGate.leaveReview');
+    return l.kind === 'booking' ? t('reviewGate.leaveBookingAgain') : t('reviewGate.leaveReviewAgain');
+  };
+
   return (
     <div style={fullScreenBase} key="review-gate">
       <style>{`@keyframes reviewFadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }`}</style>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, maxWidth: 440, animation: 'reviewFadeIn 0.4s ease' }}>
         <div style={{ fontSize: 44, letterSpacing: 4 }}>⭐⭐⭐⭐⭐</div>
         <div style={{ color: 'white', fontSize: 'clamp(26px, 7vw, 36px)', fontWeight: 900, letterSpacing: '-0.02em', lineHeight: 1.15 }}>
-          {booking ? t('reviewGate.titleBooking') : t('reviewGate.title')}
+          {title}
         </div>
         <div style={{ color: 'rgba(255,255,255,0.9)', fontSize: 15, lineHeight: 1.5 }}>
           {t('reviewGate.body')}
         </div>
 
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => setOpened(true)}
-          style={{
-            display: 'inline-block', background: 'white', color: '#002881', textDecoration: 'none', borderRadius: 12,
-            padding: '15px 30px', fontSize: 17, fontWeight: 800, fontFamily: 'inherit', boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
-          }}
-        >{opened ? (booking ? t('reviewGate.leaveBookingAgain') : t('reviewGate.leaveReviewAgain')) : t('reviewGate.leaveReview')}</a>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'stretch', width: choice ? '100%' : 'auto', maxWidth: 320 }}>
+          {links.map((l) => (
+            <a
+              key={l.kind}
+              href={l.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpened(true)}
+              style={{
+                display: 'inline-block', background: 'white', color: '#002881', textDecoration: 'none', borderRadius: 12, textAlign: 'center',
+                padding: '15px 30px', fontSize: 17, fontWeight: 800, fontFamily: 'inherit', boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
+              }}
+            >{label(l)}</a>
+          ))}
+        </div>
 
         {opened ? (
           <div style={{ color: 'white', fontSize: 15, fontWeight: 600, lineHeight: 1.5 }}>
@@ -266,13 +280,13 @@ export default function GuestFlowScreen({
   // Pre-game Google review invite — sits on top of whatever the queue
   // state is (the guest is already in line server-side), and only after the
   // expired check above so a cancelled/skipped guest isn't held here.
-  // Before the game: the campaign's one review invite (Google OR Booking, never both).
-  const bookingBefore = !!campaignInfo?.bookingReviewRequired && campaignInfo?.bookingReviewPosition === 'before' && !!campaignInfo?.bookingReviewUrl;
-  if (view === 'queue' && reviewPending && bookingBefore && onDismissReview) {
-    return <ReviewGate url={campaignInfo.bookingReviewUrl} kind="booking" onContinue={onDismissReview} t={t} />;
-  }
-  if (view === 'queue' && reviewPending && campaignInfo?.googleReviewUrl && onDismissReview) {
-    return <ReviewGate url={campaignInfo.googleReviewUrl} onContinue={onDismissReview} t={t} />;
+  // Before the game: Google, Booking, or both on the same page (the guest picks the one they want).
+  const gateLinks = [
+    campaignInfo?.googleReviewRequired && campaignInfo?.googleReviewPosition === 'before' && campaignInfo?.googleReviewUrl && { kind: 'google', url: campaignInfo.googleReviewUrl },
+    campaignInfo?.bookingReviewRequired && campaignInfo?.bookingReviewPosition === 'before' && campaignInfo?.bookingReviewUrl && { kind: 'booking', url: campaignInfo.bookingReviewUrl },
+  ].filter(Boolean);
+  if (view === 'queue' && reviewPending && gateLinks.length && onDismissReview) {
+    return <ReviewGate links={gateLinks} onContinue={onDismissReview} t={t} />;
   }
 
   if (view === 'queue' && status) {
@@ -285,6 +299,7 @@ export default function GuestFlowScreen({
         && (campaignInfo?.googleReviewPosition !== 'before' || reviewMissed);
       const showBookingInvite = !!campaignInfo?.bookingReviewRequired && !!campaignInfo?.bookingReviewUrl
         && (campaignInfo?.bookingReviewPosition !== 'before' || reviewMissed);
+      const bothInvites = showReviewInvite && showBookingInvite; // one box, two buttons: the guest picks Google or Booking
       const activeSocialLinks = SOCIAL_PLATFORMS.filter((p) => campaignInfo?.socialLinks?.[p.key]);
       const showSocialInvite = !!campaignInfo?.socialMediaRequired && activeSocialLinks.length > 0;
       const copy = resultCopy(campaignInfo?.resultScreen, { firstName: status.firstName, giftName: result.giftName, t });
@@ -327,7 +342,34 @@ export default function GuestFlowScreen({
           {/* Purely optional — the gift is already won, this never gates or
               delays anything. Google's review policies forbid conditioning
               any reward on leaving a review, even as an unverified gate. */}
-          {showReviewInvite && (
+          {bothInvites && (
+            <div style={{
+              marginTop: 12, padding: '16px 20px', borderRadius: 14,
+              background: th.panel, maxWidth: 420,
+            }}>
+              <div style={{ color: th.text, fontSize: 15, fontWeight: 600, marginBottom: 12 }}>
+                {t('result.reviewChoiceInvite')}
+              </div>
+              <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+                {[
+                  { key: 'google', clicked: reviewClicked, open: () => { onOpenReview(); setReviewClicked(true); }, label: t('result.reviewGoogleBtn') },
+                  { key: 'booking', clicked: bookingClicked, open: () => { window.open(campaignInfo.bookingReviewUrl, '_blank', 'noopener'); setBookingClicked(true); }, label: t('result.reviewBookingBtn') },
+                ].map((b) => (
+                  <button
+                    key={b.key}
+                    onClick={b.open}
+                    style={{
+                      background: b.clicked ? th.mutedBtn : th.btnBg,
+                      color: b.clicked ? th.mutedText : th.btnText, border: 'none', borderRadius: 10,
+                      padding: '11px 22px', fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
+                    }}
+                  >{b.clicked ? t('result.reviewThanks') : b.label}</button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {showReviewInvite && !bothInvites && (
             <div style={{
               marginTop: 12, padding: '16px 20px', borderRadius: 14,
               background: th.panel, maxWidth: 420,
@@ -346,8 +388,8 @@ export default function GuestFlowScreen({
             </div>
           )}
 
-          {/* Booking.com review — same optional, non-blocking invite as the Google one (a campaign has one or the other, never both). */}
-          {showBookingInvite && (
+          {/* Booking.com review — same optional, non-blocking invite as the Google one (both on: the single box above). */}
+          {showBookingInvite && !bothInvites && (
             <div style={{
               marginTop: 12, padding: '16px 20px', borderRadius: 14,
               background: th.panel, maxWidth: 420,

@@ -1378,11 +1378,12 @@
     "bookingReviewDesc": "Laden Sie Besucher ein, eine Booking-Bewertung Ihrer Unterkunft abzugeben. Wählen Sie, wann die Einladung erscheint, oder lassen Sie sie für diese Kampagne aus.",
     "bookingBeforeDesc": "— direkt nachdem ein Gast das Formular abgeschickt hat, öffnet ein Bildschirm „Hinterlasse uns eine Booking-Bewertung“ die Bewertungsseite in einem neuen Tab. Ohne Klick verschwindet er nach 15 Sekunden von selbst und der Gast geht weiter zum Spiel (Rad oder Warteschlange).",
     "bookingAfterDesc": "— eine Schaltfläche „Bewertung abgeben“ für Booking erscheint, sobald das Geschenk gewonnen ist.",
-    "reviewOneAtATime": "Nur eine Bewertungseinladung pro Kampagne: Booking einschalten schaltet die Google-Bewertung aus, und umgekehrt.",
     "bookingLinkLabel": "Link zur Booking-Bewertungsseite",
     "bookingLinkHint": "Fügen Sie den Link der Seite ein, auf der man Ihre Unterkunft auf Booking.com bewerten kann. Er gilt nur für diese Kampagne.",
     "bookingNeverConditionNote": "Es ist nie eine Bedingung, um zu spielen oder die Belohnung zu erhalten: Eine Bewertung darf nie gegen einen Vorteil eingeholt werden.",
-    "bookingReviewLinkRequiredError": "Fügen Sie den Link zur Booking-Bewertungsseite hinzu, um die Einladung einzuschalten."
+    "bookingReviewLinkRequiredError": "Fügen Sie den Link zur Booking-Bewertungsseite hinzu, um die Einladung einzuschalten.",
+    "reviewBothNote": "Sie können Google und Booking gemeinsam aktivieren: Der Spieler sieht dann beide Schaltflächen auf derselben Seite und wählt eine. Sie erscheinen zum selben Zeitpunkt (vor oder nach dem Spiel).",
+    "reviewBothOn": "Google und Booking sind aktiviert: Der Spieler wählt auf einer einzigen Seite, welche Bewertung er abgibt. Der gewählte Zeitpunkt gilt für beide."
   },
   "pwaApp": {
     "navHome": "Start",
