@@ -14,13 +14,21 @@ export default {
   start: '/launch',
   steps: [
     { // 1
-      async run(c) { await c.waitFor('.qr-layout img'); await c.sleep(500); await c.point('.launch-header', 2400); },
+      async run(c) { await c.waitFor('.qr-layout'); await c.sleep(500); await c.point('.launch-header', 2400); },
     },
     { // 2
-      async run(c) { await c.point('.qr-layout > *:first-child img', 2600); },
+      async run(c) {
+        // the guest QR code opens in a central window ("QR code invité" button)
+        await c.click('.launch-qr-btn');
+        await c.waitFor('.qr-modal img'); await c.sleep(500);
+        await c.point('.qr-modal img', 2600);
+      },
     },
     { // 3
-      async run(c) { await c.point('.qr-layout > *:first-child div[style*="justify-content: center"]', 2000); },
+      async run(c) {
+        await c.point('.qr-modal .qr-actions', 2000);
+        await c.click('.qr-modal-close'); await c.sleep(400);
+      },
     },
     { // 4  kiosk: the form on this screen
       async run(c) {
@@ -60,8 +68,8 @@ export default {
     },
     { // 8  the live queue
       async run(c) {
-        await c.point('.qr-layout > *:nth-child(2)', 2400);
-        await c.point('.qr-layout > *:nth-child(2) button', 1800);
+        await c.point('.qr-layout > *:first-child', 2400);
+        await c.point('.qr-layout > *:first-child button', 1800);
       },
     },
     { // 9  the last players, and a prospect card
@@ -81,8 +89,8 @@ export default {
       summary: 'Faire jouer vos invités : par QR code, sur l’écran du stand, ou en ajoutant un contact à la main ou par photo de badge.',
       steps: [
         { title: 'La page Lancer', text: 'C’est le poste de pilotage de l’événement. En haut, **Roue prête** confirme que la roue est connectée ; à côté, les boutons pour faire jouer quelqu’un. La page suit la campagne **active**.' },
-        { title: 'Le QR code invité', text: 'Vos invités **scannent ce QR code** avec leur téléphone : ils arrivent sur le formulaire de la campagne, sans rien installer. Chaque campagne a son propre QR code.' },
-        { title: 'L’imprimer ou l’afficher', text: '**Télécharger en PNG** pour l’afficher à l’écran, **Télécharger en PDF** prêt à imprimer pour votre stand ou vos flyers.' },
+        { title: 'Le QR code invité', text: 'Le bouton **QR code invité** l’affiche en grand. Vos invités **scannent ce QR code** avec leur téléphone : ils arrivent sur le formulaire de la campagne, sans rien installer. Chaque campagne a son propre QR code.' },
+        { title: 'L’imprimer ou l’afficher', text: '**Copier le lien**, **Télécharger en PNG** pour l’afficher à l’écran, **Télécharger en PDF** prêt à imprimer pour votre stand ou vos flyers.' },
         { title: 'Faire jouer sur cet écran', text: '**Tourner la roue** ouvre le formulaire en plein écran sur cette tablette ou cet ordinateur : idéal pour un invité sans téléphone. Il remplit son prénom, son nom, son e-mail et accepte la participation.' },
         { title: 'La file d’attente', text: 'L’invité est ajouté à la file : sa **position** s’affiche, puis c’est son tour, la roue tourne et le résultat s’affiche. Le cadeau lui est envoyé par e-mail. L’écran revient seul au formulaire pour le suivant ; le coin en bas à droite permet de quitter.' },
         { title: 'Le kiosque offline', text: '**Kiosque offline** ouvre le même écran servi par le boîtier de l’événement : il continue à fonctionner si la connexion internet est coupée.' },
@@ -96,8 +104,8 @@ export default {
       summary: 'Let your guests play: by QR code, on the booth screen, or by adding a contact by hand or from a badge photo.',
       steps: [
         { title: 'The Launch page', text: 'This is the control room of the event. At the top, **Wheel ready** confirms the wheel is connected; next to it, the buttons to let someone play. The page follows the **active** campaign.' },
-        { title: 'The guest QR code', text: 'Your guests **scan this QR code** with their phone: they land on the campaign form, with nothing to install. Each campaign has its own QR code.' },
-        { title: 'Print or display it', text: '**Download PNG** to show it on a screen, **Download PDF** ready to print for your booth or your flyers.' },
+        { title: 'The guest QR code', text: 'The **Guest QR code** button shows it in a window. Your guests **scan this QR code** with their phone: they land on the campaign form, with nothing to install. Each campaign has its own QR code.' },
+        { title: 'Print or display it', text: '**Copy link**, **Download PNG** to show it on a screen, **Download PDF** ready to print for your booth or your flyers.' },
         { title: 'Play on this screen', text: '**Spin the wheel** opens the form full screen on this tablet or computer: ideal for a guest without a phone. They fill in their first name, last name and e-mail and accept to take part.' },
         { title: 'The queue', text: 'The guest joins the queue: their **position** is shown, then it is their turn, the wheel spins and the result appears. The gift is e-mailed to them. The screen returns to the form by itself for the next person; the bottom-right corner lets you leave.' },
         { title: 'The offline kiosk', text: '**Offline kiosk** opens the same screen served by the event box: it keeps working if the internet connection is cut.' },
@@ -116,7 +124,7 @@ export default {
         },
         {
           "title": "El código QR del invitado",
-          "text": "Sus invitados **escanean este código QR** con su teléfono: llegan al formulario de la campaña, sin instalar nada. Cada campaña tiene su propio código QR."
+          "text": "El botón **Código QR del invitado** lo muestra en grande. Sus invitados **escanean este código QR** con su teléfono: llegan al formulario de la campaña, sin instalar nada. Cada campaña tiene su propio código QR."
         },
         {
           "title": "Imprimirlo o mostrarlo",
@@ -158,7 +166,7 @@ export default {
         },
         {
           "title": "Der Gäste-QR-Code",
-          "text": "Ihre Gäste **scannen diesen QR-Code** mit ihrem Telefon: sie landen im Formular der Kampagne, ohne etwas zu installieren. Jede Kampagne hat ihren eigenen QR-Code."
+          "text": "Die Schaltfläche **Gäste-QR-Code** zeigt ihn groß an. Ihre Gäste **scannen diesen QR-Code** mit ihrem Telefon: sie landen im Formular der Kampagne, ohne etwas zu installieren. Jede Kampagne hat ihren eigenen QR-Code."
         },
         {
           "title": "Drucken oder anzeigen",

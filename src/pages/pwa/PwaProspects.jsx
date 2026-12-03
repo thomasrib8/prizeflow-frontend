@@ -9,6 +9,7 @@ import { CampaignLoading, EmptyBlock, ErrorBlock, NoCampaign, PersonCard, Person
 import { usePwa } from './PwaContext';
 
 const REFRESH_MS = 30000;
+const MOBILE_STEP = 100;
 const RATING_FILTERS = [3, 2, 1];
 
 // Prospects: the CRM for the active campaign, mobile edition. The rows are
@@ -28,10 +29,12 @@ export default function PwaProspects() {
   const [filterGifts, setFilterGifts] = useState([]);
   const [filterSegments, setFilterSegments] = useState([]);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [shownCount, setShownCount] = useState(MOBILE_STEP); // long lists: 100 at a time, "Afficher plus" for the next ones
+  useEffect(() => { setShownCount(MOBILE_STEP); }, [search, rating, filterGifts, filterSegments]);
 
   const load = useCallback(() => {
     if (!campaignId) return Promise.resolve();
-    return api.rewards({ campaignId, limit: 500 })
+    return api.rewards({ campaignId, limit: 'all' }) // every prospect of the campaign: search and filters apply to all
       .then((res) => { setRows(res); setFailed(false); })
       .catch(() => setFailed(true));
   }, [campaignId]);
@@ -121,7 +124,12 @@ export default function PwaProspects() {
       )}
       {filtered && filtered.length > 0 && (
         <div className="pw-people">
-          {filtered.map((p) => <PersonCard key={p.id} p={p} onOpen={() => openProspect(p)} />)}
+          {filtered.slice(0, shownCount).map((p) => <PersonCard key={p.id} p={p} onOpen={() => openProspect(p)} />)}
+          {filtered.length > shownCount && (
+            <button type="button" className="pw-link" style={{ display: 'block', margin: '14px auto 0', minHeight: 44 }} onClick={() => setShownCount((n) => n + MOBILE_STEP)}>
+              {t('common.showMore', { count: filtered.length - shownCount })}
+            </button>
+          )}
         </div>
       )}
 

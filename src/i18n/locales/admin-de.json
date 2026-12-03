@@ -32,7 +32,13 @@
     "statusCompleted": "Abgeschlossen",
     "statusArchived": "Archiviert",
     "confirm": "Bestätigen",
-    "confirmTitle": "Bestätigung"
+    "confirmTitle": "Bestätigung",
+    "pagerLabel": "Seiten",
+    "pagerRange": "{{from}}–{{to}} von {{total}}",
+    "pagerPrev": "Zurück",
+    "pagerNext": "Weiter",
+    "pagerPage": "Seite {{page}} / {{count}}",
+    "showMore": "Mehr anzeigen ({{count}} übrig)"
   },
   "campaignForm": {
     "segmentationTitle": "Kundensegmentierung",
@@ -616,7 +622,9 @@
     "editBoxAddress": "Adresse der Box",
     "boxAddressPrompt": "Adresse der Offline-Box (z. B. http://192.168.0.250:3001)",
     "switchToLocalHotspot": "Über das Box-WLAN",
-    "offlineKioskBtn": "Offline-Kiosk"
+    "offlineKioskBtn": "Offline-Kiosk",
+    "copyLinkBtn": "Link kopieren",
+    "linkCopied": "Link kopiert ✓"
   },
   "dashboard": {
     "pageTitle": "Übersicht",

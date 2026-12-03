@@ -208,6 +208,8 @@
   gap: 12px;
 }
 @media (max-width: 900px) { .qr-layout { grid-template-columns: 1fr; } }
+/* the guest QR code moved into a popup ("QR code invité" button): the live queue takes the whole width */
+.qr-layout.one { grid-template-columns: 1fr; }
 
 /* Text + fixed-size WheelSVG side-by-side (Calibration steps 1-2) — even
    inside the modal's 92vw cap, a 220px wheel graphic plus a paragraph of

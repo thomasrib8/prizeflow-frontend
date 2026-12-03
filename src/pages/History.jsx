@@ -11,6 +11,7 @@ import { SLOT_COLORS } from '../components/slotColors';
 import { IconGift } from '../components/pwa/PwaIcons';
 import { isPlaceholderEmail } from '../utils/placeholderEmail';
 import './crm.css';
+import Pager, { usePaged } from '../components/Pager';
 
 // 'no_gift' (a guest who skipped or cancelled) and 'manual' (a prospect a
 // rep added by hand, never played) aren't real reward statuses — they're
@@ -78,11 +79,12 @@ export default function History() {
   const [filterRatings, setFilterRatings] = useState([]); // '3' | '2' | '1' | 'none'
 
   function reloadRewards() {
-    api.rewards().then(setRewards).catch(e => setError(e.message));
+    // every lead of the account (not only the last 200): search and filters apply to all of them, the table shows pages
+    api.rewards({ limit: 'all' }).then(setRewards).catch(e => setError(e.message));
   }
 
   useEffect(() => {
-    api.distributions().then(setDistributions).catch(e => setError(e.message));
+    api.distributions({ limit: 'all' }).then(setDistributions).catch(e => setError(e.message));
     reloadRewards();
   }, []);
 
@@ -146,6 +148,8 @@ export default function History() {
       return true;
     });
   }, [rewards, search, filterCampaigns, filterGifts, filterStatuses, filterSegments, filterNotes, filterRatings]);
+  const rewardPages = usePaged(filteredRewards, JSON.stringify([search, filterCampaigns, filterGifts, filterStatuses, filterSegments, filterNotes, filterRatings]));
+  const distributionPages = usePaged(distributions, 'all');
 
   async function handleExport(format) {
     setExportBusy(true);
@@ -250,11 +254,12 @@ export default function History() {
       <Card className={tab === 'rewards' ? 'mt-card' : ''}>
         {tab === 'distributions' && (!distributions ? <p className="page-subtitle">{t('common.loading')}</p> :
           distributions.length === 0 ? <EmptyState title={t('history.noDistributionsYet')} /> : (
+            <>
             <div className="crm-list">
               <div className="crm-head dist-grid">
                 <span>{t('history.tableDate')}</span><span>{t('common.gift')}</span><span>{t('history.tableType')}</span><span>{t('history.tableOperator')}</span>
               </div>
-              {distributions.map((d) => {
+              {distributionPages.pageItems.map((d) => {
                 const color = SLOT_COLORS[(d.slot_index || 0) % SLOT_COLORS.length];
                 const when = new Date(d.created_at.replace(' ', 'T') + 'Z');
                 const gift = d.gift_name || t('dashboard.caseLabel', { n: d.slot_index + 1 });
@@ -274,17 +279,20 @@ export default function History() {
                 );
               })}
             </div>
+            <Pager paged={distributionPages} />
+            </>
           )
         )}
 
         {tab === 'rewards' && (!rewards ? <p className="page-subtitle">{t('common.loading')}</p> :
           rewards.length === 0 ? <EmptyState title={t('history.noRewardsYet')} /> :
           filteredRewards.length === 0 ? <EmptyState title={t('history.noLeadsMatch')} /> : (
+            <>
             <div className="crm-list">
               <div className="crm-head">
                 <span>{t('history.tableName')}</span><span>{t('common.gift')}</span><span>{t('history.tablePotential')}</span><span>{t('history.tableStatus')}</span><span className="h-seg">{t('history.tableSegmentNote')}</span><span />
               </div>
-              {filteredRewards.map((r) => {
+              {rewardPages.pageItems.map((r) => {
                 const full = `${r.first_name || ''} ${r.last_name || ''}`.trim();
                 const open = r.campaign_id ? () => setProspectGuest({ campaignId: r.campaign_id, email: r.email, firstName: r.first_name, lastName: r.last_name }) : null;
                 const stop = (e) => e.stopPropagation();
@@ -328,6 +336,8 @@ export default function History() {
                 );
               })}
             </div>
+            <Pager paged={rewardPages} />
+            </>
           )
         )}
       </Card>

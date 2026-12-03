@@ -32,7 +32,13 @@
     "statusCompleted": "Completada",
     "statusArchived": "Archivada",
     "confirm": "Confirmar",
-    "confirmTitle": "Confirmación"
+    "confirmTitle": "Confirmación",
+    "pagerLabel": "Páginas",
+    "pagerRange": "{{from}}–{{to}} de {{total}}",
+    "pagerPrev": "Anterior",
+    "pagerNext": "Siguiente",
+    "pagerPage": "Página {{page}} / {{count}}",
+    "showMore": "Mostrar más (quedan {{count}})"
   },
   "campaignForm": {
     "segmentationTitle": "Segmentación de clientes",
@@ -616,7 +622,9 @@
     "editBoxAddress": "Dirección de la caja",
     "boxAddressPrompt": "Dirección de la caja sin conexión (p. ej. http://192.168.0.250:3001)",
     "switchToLocalHotspot": "Por el Wi-Fi de la caja",
-    "offlineKioskBtn": "Kiosco sin conexión"
+    "offlineKioskBtn": "Kiosco sin conexión",
+    "copyLinkBtn": "Copiar el enlace",
+    "linkCopied": "Enlace copiado ✓"
   },
   "dashboard": {
     "pageTitle": "Panel",

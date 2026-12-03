@@ -6,6 +6,7 @@ import RewardCard from '../components/RewardCard';
 import './crm.css';
 import './launch.css';
 import './rewards.css';
+import Pager, { usePaged } from '../components/Pager';
 
 const AVATARS = [['#0055F8', '#002881'], ['#00B0FF', '#0055F8'], ['#7AA8FF', '#0055F8'], ['#002881', '#0B1437'], ['#1AA864', '#0D9488'], ['#9333EA', '#4F46E5']];
 function avatarGradient(seed) {
@@ -45,9 +46,10 @@ export default function Rewards() {
   const statusText = (st) => (STATUS_TKEY[st] ? t(`${STATUS_NS[st]}.${STATUS_TKEY[st]}`) : st);
   const countOf = (f) => (rewards || []).filter((r) => f === 'all' || r.status === f).length;
   const shown = (rewards || []).filter((r) => filter === 'all' || r.status === filter);
+  const paged = usePaged(shown, filter);
 
   function loadList() {
-    api.rewards().then(setRewards).catch((e) => setError(e.message));
+    api.rewards({ limit: 'all' }).then(setRewards).catch((e) => setError(e.message)); // every reward, shown by pages
   }
 
   useEffect(loadList, []);
@@ -175,7 +177,7 @@ export default function Rewards() {
             </div>
             <div className="crm-list rw-list">
               <div className="crm-head"><span>{t('history.tableName')}</span><span>{t('common.gift')}</span><span>{t('history.tableStatus')}</span><span>{t('history.tableDate')}</span></div>
-              {shown.map((r) => {
+              {paged.pageItems.map((r) => {
                 const open = () => handleRowClick(r.id);
                 return (
                   <div key={r.id} className="crm-row click" style={{ '--c': STATUS_COLOR[r.status] || '#0055F8' }} role="button" tabIndex={0} onClick={open} onKeyDown={(e) => { if (e.key === 'Enter') open(); }}>
@@ -190,6 +192,7 @@ export default function Rewards() {
                 );
               })}
             </div>
+            <Pager paged={paged} />
           </>
         )}
       </Card>

@@ -101,6 +101,17 @@ export default function LaunchCampaign() {
   const cloudLost = useCloudWatch(true);
   const wheelLost = useWheelLost({ agentConnected, hasCampaign: !!q.campaign, boxSeen: !!(offlineBox.status && offlineBox.status.boxSeen) });
   const [qrDataUrl, setQrDataUrl] = useState(null);
+  const [showQr, setShowQr] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
+  useEffect(() => {
+    if (!showQr) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setShowQr(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showQr]);
+  async function handleCopyLink() {
+    try { await navigator.clipboard.writeText(guestUrl); setLinkCopied(true); setTimeout(() => setLinkCopied(false), 2000); } catch { /* clipboard not allowed: the link stays visible to copy by hand */ }
+  }
   const [guestUrl, setGuestUrl] = useState('');
   const [showKiosk, setShowKiosk] = useState(false);
   const [pdfBusy, setPdfBusy] = useState(false);
@@ -176,11 +187,49 @@ export default function LaunchCampaign() {
             </label>
           )}
           <Button variant="secondary" onClick={() => { setScanFile(null); setShowNewProspect(true); }} disabled={!q.campaign}>{t('pwa.newProspect')}</Button>
+          {/* the guest QR code and its link open in a central window (not shown on the page itself) */}
+          <Button variant="secondary" className="launch-qr-btn" onClick={() => setShowQr(true)} disabled={!q.campaign} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3" /></svg>
+            {t('launchCampaign.guestQrCodeTitle')}
+          </Button>
           <Button onClick={() => setShowKiosk(true)} disabled={!q.campaign}>{t('launchCampaign.spinWheelBtn')}</Button>
         </div>
       </div>
 
       <OfflineReviews reviews={offlineBox.reviews} onChanged={offlineBox.reload} />
+
+      {showQr && q.campaign && (
+        <div className="modal-overlay" style={{ zIndex: 300 }} onClick={() => setShowQr(false)}>
+          <div className="modal-card qr-modal" role="dialog" aria-modal="true" aria-label={t('launchCampaign.guestQrCodeTitle')} onClick={(e) => e.stopPropagation()} style={{ '--modal-w': '440px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#03041A' }}>{t('launchCampaign.guestQrCodeTitle')}</h3>
+              <button type="button" className="qr-modal-close" onClick={() => setShowQr(false)} aria-label={t('common.close')} style={{ border: 'none', background: 'none', fontSize: 22, lineHeight: 1, cursor: 'pointer', color: 'var(--text-muted)', minWidth: 40, minHeight: 40 }}>×</button>
+            </div>
+            <div style={{ textAlign: 'center', padding: '12px 0' }}>
+            {qrDataUrl ? (
+              <img src={qrDataUrl} alt="Guest QR code" style={{ width: 240, height: 240 }} />
+            ) : (
+              <p className="page-subtitle">{t('common.loading')}</p>
+            )}
+            {guestUrl && (
+              <p style={{ fontSize: 12, color: 'var(--text-light)', marginTop: 12, wordBreak: 'break-all' }}>{guestUrl}</p>
+            )}
+            {q.campaign && (
+              <p style={{ fontSize: 12, color: 'var(--text-light)', marginTop: 4 }}>{t('launchCampaign.campaignLabel', { name: q.campaign.name })}</p>
+            )}
+            {qrDataUrl && (
+              <div className="qr-actions" style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap', marginTop: 16 }}>
+                <Button size="sm" variant="secondary" onClick={handleCopyLink}>{linkCopied ? t('launchCampaign.linkCopied') : t('launchCampaign.copyLinkBtn')}</Button>
+                <Button size="sm" variant="secondary" onClick={handleDownloadPng}>{t('launchCampaign.downloadPngBtn')}</Button>
+                <Button size="sm" variant="secondary" disabled={pdfBusy} onClick={handleDownloadPdf}>
+                  {pdfBusy ? t('launchCampaign.generatingBtn') : t('launchCampaign.downloadPdfBtn')}
+                </Button>
+              </div>
+            )}
+          </div>
+          </div>
+        </div>
+      )}
 
       {showKiosk && q.campaign && <KioskOverlay token={q.campaign.public_token} onClose={() => setShowKiosk(false)} />}
 
@@ -199,31 +248,7 @@ export default function LaunchCampaign() {
       )}
 
       {q.campaign !== null && (
-      <div className="qr-layout">
-        <Card title={t('launchCampaign.guestQrCodeTitle')}>
-          <div style={{ textAlign: 'center', padding: '12px 0' }}>
-            {qrDataUrl ? (
-              <img src={qrDataUrl} alt="Guest QR code" style={{ width: 240, height: 240 }} />
-            ) : (
-              <p className="page-subtitle">{t('common.loading')}</p>
-            )}
-            {guestUrl && (
-              <p style={{ fontSize: 12, color: 'var(--text-light)', marginTop: 12, wordBreak: 'break-all' }}>{guestUrl}</p>
-            )}
-            {q.campaign && (
-              <p style={{ fontSize: 12, color: 'var(--text-light)', marginTop: 4 }}>{t('launchCampaign.campaignLabel', { name: q.campaign.name })}</p>
-            )}
-            {qrDataUrl && (
-              <div style={{ display: 'flex', gap: 8, justifyContent: 'center', marginTop: 16 }}>
-                <Button size="sm" variant="secondary" onClick={handleDownloadPng}>{t('launchCampaign.downloadPngBtn')}</Button>
-                <Button size="sm" variant="secondary" disabled={pdfBusy} onClick={handleDownloadPdf}>
-                  {pdfBusy ? t('launchCampaign.generatingBtn') : t('launchCampaign.downloadPdfBtn')}
-                </Button>
-              </div>
-            )}
-          </div>
-        </Card>
-
+      <div className="qr-layout one">
         <Card title={t('pwa.liveQueueTitle')}>
           {!q.queue && <p className="page-subtitle">{t('common.loading')}</p>}
           {q.queue && (

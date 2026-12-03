@@ -32,7 +32,13 @@
     "statusCompleted": "Terminée",
     "statusArchived": "Archivée",
     "confirm": "Confirmer",
-    "confirmTitle": "Confirmation"
+    "confirmTitle": "Confirmation",
+    "pagerLabel": "Pages",
+    "pagerRange": "{{from}}–{{to}} sur {{total}}",
+    "pagerPrev": "Précédent",
+    "pagerNext": "Suivant",
+    "pagerPage": "Page {{page}} / {{count}}",
+    "showMore": "Afficher plus ({{count}} restant(s))"
   },
   "campaignForm": {
     "segmentationTitle": "Segmentation client",
@@ -616,7 +622,9 @@
     "editBoxAddress": "Adresse du boîtier",
     "boxAddressPrompt": "Adresse du boîtier hors ligne (ex. http://192.168.0.250:3001)",
     "switchToLocalHotspot": "Via le Wi-Fi du boîtier",
-    "offlineKioskBtn": "Kiosque offline"
+    "offlineKioskBtn": "Kiosque offline",
+    "copyLinkBtn": "Copier le lien",
+    "linkCopied": "Lien copié ✓"
   },
   "dashboard": {
     "pageTitle": "Tableau de bord",
