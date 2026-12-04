@@ -31,9 +31,10 @@ export function Stat({ label, value, accent, pct }) {
   );
 }
 
-export function Button({ variant = 'primary', size, children, ...props }) {
+export function Button({ variant = 'primary', size, className = '', children, ...props }) {
   const sz = size === 'sm' ? ' btn-sm' : '';
-  return <button className={`btn btn-${variant}${sz}`} {...props}>{children}</button>;
+  // an extra class (e.g. a hook for the tutorials) is added to the button's own, never replaces them
+  return <button className={`btn btn-${variant}${sz}${className ? ` ${className}` : ''}`} {...props}>{children}</button>;
 }
 
 export function Badge({ tone = 'neutral', children }) {
